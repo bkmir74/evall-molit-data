@@ -81,7 +81,7 @@
     </div>
     <p class="evall-tools-levelguide" data-evall-i18n="levelGuide"></p>
     <div class="evall-tools-levels" id="evall-tools-levels"></div>
-    <div class="evall-tools-chips" id="evall-tools-chips"></div>
+    <div class="evall-tools-chips" id="evall-tools-chips" style="display:none"></div>
     <div id="evall-tools-groups"></div>
     <div class="evall-tools-noresults" id="evall-tools-noresults" data-evall-i18n="noResults"></div>
     <div class="evall-tools-licence">
@@ -262,12 +262,18 @@ function render(){
   });
   var chipBox=document.getElementById("evall-tools-chips");
   chipBox.innerHTML="";
-  [{k:"all",label:t("all")}].concat(ORDER.map(function(g){return {k:g,label:g+" · "+t("g"+g)};})).forEach(function(c){
-    var b=document.createElement("button");
-    b.type="button"; b.textContent=c.label; b.className="evall-tools-chip"+(c.k===groupFilter?" evall-tools-active":"");
-    b.addEventListener("click",function(){groupFilter=c.k;render();});
-    chipBox.appendChild(b);
-  });
+  /* Group menu is admin-only (Hookyung, 2026-12-24): public view shows
+     Level 1/2/3 tabs only; group chips appear in admin mode. */
+  chipBox.style.display=adminMode?"":"none";
+  if(!adminMode)groupFilter="all";
+  if(adminMode){
+    [{k:"all",label:t("all")}].concat(ORDER.map(function(g){return {k:g,label:g+" · "+t("g"+g)};})).forEach(function(c){
+      var b=document.createElement("button");
+      b.type="button"; b.textContent=c.label; b.className="evall-tools-chip"+(c.k===groupFilter?" evall-tools-active":"");
+      b.addEventListener("click",function(){groupFilter=c.k;render();});
+      chipBox.appendChild(b);
+    });
+  }
   var groupsEl=document.getElementById("evall-tools-groups");
   groupsEl.innerHTML="";
   var shown=0;

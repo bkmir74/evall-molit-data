@@ -13,54 +13,55 @@
   [English] Embed: either iframe this file, or copy the div#evall-tools-root block, the style block and the script block into your homepage. All CSS is scoped under #evall-tools-root with evall-tools- prefixed classes, so it cannot clash with the homepage CSS. No external fonts, CSS or JS. Thumbnails use Google's favicon service only.
 -->
 <style>
-#evall-tools-root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", sans-serif; color: #1f2937; background: #f8fafc; padding: 24px 16px 32px; box-sizing: border-box; }
-#evall-tools-root .evall-tools-inner { max-width: 1120px; margin: 0 auto; box-sizing: border-box; }
+#evall-tools-root, #evall-tools-root *, #evall-tools-root *::before, #evall-tools-root *::after { box-sizing: border-box; }
+#evall-tools-root { max-width: 100%; overflow-wrap: break-word; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", sans-serif; color: #1f2937; background: #f8fafc; padding: 24px 16px 32px; box-sizing: border-box; }
+#evall-tools-root .evall-tools-inner { max-width: 1120px; width: 100%; min-width: 0; margin: 0 auto; }
 #evall-tools-root .evall-tools-head { text-align: center; margin-bottom: 20px; }
-#evall-tools-root .evall-tools-title { font-size: 28px; line-height: 1.3; margin: 0 0 8px; color: #0b3b42; font-weight: 800; }
-#evall-tools-root .evall-tools-subtitle { font-size: 15px; line-height: 1.6; margin: 0; color: #4b5b63; }
+#evall-tools-root .evall-tools-title { font-size: 28px; line-height: 1.3; margin: 0 0 8px; color: #0b3b42; font-weight: 800; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#evall-tools-root .evall-tools-subtitle { font-size: 15px; line-height: 1.6; margin: 0; color: #4b5b63; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 #evall-tools-root .evall-tools-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 18px 0 8px; }
-#evall-tools-root .evall-tools-search { flex: 1 1 260px; max-width: 420px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 14px; box-sizing: border-box; background: #ffffff; color: #1f2937; }
+#evall-tools-root .evall-tools-search { flex: 1 1 260px; min-width: 0; max-width: min(420px, 100%); padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 14px; box-sizing: border-box; background: #ffffff; color: #1f2937; }
 #evall-tools-root .evall-tools-lang { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-#evall-tools-root .evall-tools-langbtn { border: 1px solid #0f766e; background: #ffffff; color: #0f766e; border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+#evall-tools-root .evall-tools-langbtn { border: 1px solid #0f766e; background: #ffffff; color: #0f766e; border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; }
 #evall-tools-root .evall-tools-langbtn.evall-tools-active { background: #0f766e; color: #ffffff; }
-#evall-tools-root .evall-tools-levelguide { text-align: center; font-size: 13.5px; line-height: 1.7; color: #4b5b63; margin: 14px auto 4px; max-width: 860px; }
+#evall-tools-root .evall-tools-levelguide { text-align: center; font-size: 13.5px; line-height: 1.7; color: #4b5b63; margin: 14px auto 4px; max-width: min(860px, 100%); min-width: 0; overflow-wrap: anywhere; }
 #evall-tools-root .evall-tools-levels { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0 2px; }
-#evall-tools-root .evall-tools-levelbtn { border: 2px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+#evall-tools-root .evall-tools-levelbtn { border: 2px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; }
 #evall-tools-root .evall-tools-levelbtn.evall-tools-active { background: #0b3b42; border-color: #0b3b42; color: #ffffff; }
-#evall-tools-root .evall-tools-levelbadge { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+#evall-tools-root .evall-tools-levelbadge { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 10px; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; max-width: 100%; min-width: 0; }
 #evall-tools-root .evall-tools-levelbadge-1 { background: #dbeafe; color: #1e40af; }
 #evall-tools-root .evall-tools-levelbadge-2 { background: #ede9fe; color: #6d28d9; }
 #evall-tools-root .evall-tools-levelbadge-3 { background: #1e293b; color: #ffffff; }
 #evall-tools-root .evall-tools-diff { font-size: 12px; letter-spacing: 2px; color: #0f766e; white-space: nowrap; }
-#evall-tools-root .evall-tools-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#evall-tools-root .evall-tools-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; flex: 1 1 auto; }
 #evall-tools-root .evall-tools-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0 4px; }
-#evall-tools-root .evall-tools-chip { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; }
+#evall-tools-root .evall-tools-chip { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; }
 #evall-tools-root .evall-tools-chip.evall-tools-active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
 #evall-tools-root .evall-tools-group { margin-top: 28px; }
 #evall-tools-root .evall-tools-grouphead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #0f766e; padding-bottom: 8px; margin-bottom: 4px; }
-#evall-tools-root .evall-tools-groupname { font-size: 20px; font-weight: 800; color: #0b3b42; margin: 0; }
+#evall-tools-root .evall-tools-groupname { font-size: 20px; font-weight: 800; color: #0b3b42; margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 #evall-tools-root .evall-tools-count { font-size: 13px; color: #64748b; }
-#evall-tools-root .evall-tools-groupdesc { font-size: 14px; color: #4b5b63; margin: 8px 0 14px; line-height: 1.6; }
-#evall-tools-root .evall-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-#evall-tools-root .evall-tools-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+#evall-tools-root .evall-tools-groupdesc { font-size: 14px; color: #4b5b63; margin: 8px 0 14px; line-height: 1.6; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#evall-tools-root .evall-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 14px; min-width: 0; }
+#evall-tools-root .evall-tools-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; overflow: hidden; }
 #evall-tools-root .evall-tools-card.evall-tools-top { border: 2px solid #0f766e; background: #f0fdfa; }
-#evall-tools-root .evall-tools-topbar { display: flex; align-items: center; gap: 10px; }
+#evall-tools-root .evall-tools-topbar { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
 #evall-tools-root .evall-tools-thumb { width: 48px; height: 48px; min-width: 48px; border-radius: 10px; background: #0f766e; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; overflow: hidden; position: relative; }
 #evall-tools-root .evall-tools-thumb .evall-tools-thumbimg { width: 48px; height: 48px; object-fit: contain; background: #ffffff; position: absolute; left: 0; top: 0; }
-#evall-tools-root .evall-tools-name { font-size: 16px; font-weight: 700; color: #122b4a; margin: 0; line-height: 1.35; word-break: break-word; }
-#evall-tools-root .evall-tools-desc { font-size: 13.5px; line-height: 1.6; color: #475569; margin: 0; flex: 1; }
-#evall-tools-root .evall-tools-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
-#evall-tools-root .evall-tools-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+#evall-tools-root .evall-tools-name { font-size: 16px; font-weight: 700; color: #122b4a; margin: 0; line-height: 1.35; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+#evall-tools-root .evall-tools-desc { font-size: 13.5px; line-height: 1.6; color: #475569; margin: 0; flex: 1; min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+#evall-tools-root .evall-tools-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+#evall-tools-root .evall-tools-badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; max-width: 100%; min-width: 0; }
 #evall-tools-root .evall-tools-badge-free { background: #dcfce7; color: #166534; }
 #evall-tools-root .evall-tools-badge-freemium { background: #fef3c7; color: #92400e; }
 #evall-tools-root .evall-tools-badge-paid { background: #fee2e2; color: #991b1b; }
-#evall-tools-root .evall-tools-visit { font-size: 13px; font-weight: 700; color: #ffffff; background: #0f766e; border-radius: 999px; padding: 7px 14px; text-decoration: none; white-space: nowrap; }
-#evall-tools-root .evall-tools-topflag { font-size: 12px; font-weight: 800; color: #0f766e; }
+#evall-tools-root .evall-tools-visit { font-size: 13px; font-weight: 700; color: #ffffff; background: #0f766e; border-radius: 999px; padding: 7px 14px; text-decoration: none; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.35; max-width: 100%; min-width: 0; flex: 0 1 auto; margin-left: auto; }
+#evall-tools-root .evall-tools-topflag { font-size: 12px; font-weight: 800; color: #0f766e; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 #evall-tools-root .evall-tools-licence { margin-top: 32px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; }
 #evall-tools-root .evall-tools-licencetitle { font-size: 16px; font-weight: 800; color: #0b3b42; margin: 0 0 8px; }
-#evall-tools-root .evall-tools-licencelist { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: #475569; }
+#evall-tools-root .evall-tools-licencelist { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: #475569; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 #evall-tools-root .evall-tools-noresults { text-align: center; color: #64748b; font-size: 14px; padding: 24px 0; display: none; }
-#evall-tools-root .evall-tools-source { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 20px; }
+#evall-tools-root .evall-tools-source { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 20px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   #evall-tools-root .evall-tools-title { font-size: 22px; }
   #evall-tools-root { padding: 16px 10px 24px; }
@@ -214,7 +215,10 @@ var REELS=[
 {n:"Thanveer Ali — “How an Electric Vehicle (EV) Motor Works | 3D Cutaway Animation”",u:"https://www.facebook.com/reel/1807143493629993/",d:{ko:"EV 모터 3D 컷어웨이 애니메이션, 릴스 형식 참고용 최고(2026-09-21).",en:"3D cutaway animation of how an EV motor works — the best Reels format reference (2026-09-21).",th:"แอนิเมชันภาพตัดขวาง 3D อธิบายมอเตอร์ EV ทำงานอย่างไร ต้นแบบรูปแบบ Reels ที่ดีที่สุด (21 ก.ย. 2026)",my:"EV မော်တာ မည်သို့ အလုပ်လုပ်သည်ကို ပြသည့် 3D cutaway animation — Reels ပုံစံ အကောင်းဆုံး နမူနာ (2026-09-21)",vi:"Hoạt hình cắt lớp 3D về cách động cơ xe điện hoạt động — mẫu tham khảo định dạng Reels hay nhất (21-09-2026)."}}
 ];
 var ORDER=["A","B","C","D","E","F","G","H"];
-var lang="ko", groupFilter="all", levelFilter=0, query="";
+var lang="ko", groupFilter="all", levelFilter=1, query="";
+var adminMode=false;
+try{adminMode=new URLSearchParams(window.location.search).get("evall-admin")==="1"||window.location.hash.indexOf("evall-admin")>=0;}catch(e){adminMode=false;}
+if(adminMode)levelFilter=0;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function domainOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return u;}}
 function favicon(u){return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(domainOf(u))+"&sz=128";}
@@ -250,7 +254,7 @@ function render(){
   });
   var levelBox=document.getElementById("evall-tools-levels");
   levelBox.innerHTML="";
-  [{k:0,label:t("all")}].concat([1,2,3].map(function(n){return {k:n,label:t("lv"+n)};})).forEach(function(c){
+  (adminMode?[{k:0,label:t("all")}]:[]).concat([1,2,3].map(function(n){return {k:n,label:t("lv"+n)};})).forEach(function(c){
     var b=document.createElement("button");
     b.type="button"; b.textContent=c.label; b.className="evall-tools-levelbtn"+(c.k===levelFilter?" evall-tools-active":"");
     b.addEventListener("click",function(){levelFilter=c.k;render();});
@@ -305,6 +309,9 @@ function render(){
   });
 }
 document.getElementById("evall-tools-search").addEventListener("input",function(e){query=e.target.value;render();});
+var titleClicks=0,titleTimer=null;
+var titleEl=document.querySelector("#evall-tools-root .evall-tools-title");
+if(titleEl){titleEl.addEventListener("click",function(){titleClicks++;clearTimeout(titleTimer);titleTimer=setTimeout(function(){titleClicks=0;},2500);if(titleClicks>=5){titleClicks=0;adminMode=true;levelFilter=0;render();}});}
 render();
 })();
 </script>
